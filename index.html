@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuestra Alineación ✨</title>
+    <meta
+      name="description"
+      content="Un mapa estelar interactivo de nuestros momentos más importantes juntos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Pantalla de carga -->
+    <div id="loading-screen">
+      <div class="loading-content">
+        <div class="loading-icon">☽</div>
+        <h1 class="loading-title">Nuestra Alineación</h1>
+        <p class="loading-subtitle">Calculando las estrellas...</p>
+        <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Mapa estelar SVG a pantalla completa -->
+    <svg id="star-map"></svg>
+
+    <!-- Overlay intro -->
+    <div id="intro-overlay">
+      <div class="intro-content">
+        <p class="intro-pre">Para el amor de mi vida</p>
+        <h1 class="intro-title">Nuestra Alineación</h1>
+        <p class="intro-subtitle">
+          Cada momento juntos escribió una estrella en nuestro cielo.<br />
+          Selecciona una fecha y mira cómo el universo se alineó para nosotros.
+        </p>
+        <button id="btn-comenzar" class="btn-primary">
+          <span>Mirar al Cielo</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Layout principal (sobre el SVG) -->
+    <div id="main-app" class="hidden">
+      <!-- Header -->
+      <header id="app-header">
+        <div class="header-left">
+          <h1 class="header-logo">☽ Nuestra Alineación</h1>
+        </div>
+        <div class="header-center" id="header-counter"></div>
+        <div class="header-right">
+          <button id="btn-export" class="btn-header" title="Descargar mapa">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>PNG</span>
+          </button>
+          <button
+            id="btn-export-video"
+            class="btn-header"
+            title="Exportar video"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon points="23 7 16 12 23 17 23 7" />
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+            </svg>
+            <span>Video</span>
+          </button>
+          <button id="btn-music" class="btn-header" title="Música">
+            <svg
+              id="icon-music-off"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+              <line x1="1" y1="1" x2="23" y2="23" stroke-width="2.5" />
+            </svg>
+            <svg
+              id="icon-music-on"
+              class="svg-hidden"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Panel lateral flotante para agregar fecha -->
+      <div id="date-panel">
+        <div class="panel-header">
+          <h3 class="panel-title">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            Nueva Fecha
+          </h3>
+          <button id="btn-toggle-panel" class="btn-icon" title="Minimizar">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M18 15l-6-6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="panel-body" id="panel-body">
+          <div class="form-group">
+            <label for="date-input">📅 Fecha</label>
+            <input type="date" id="date-input" value="2024-02-14" />
+          </div>
+          <div class="form-group">
+            <label for="location-select">📍 Ubicación</label>
+            <select id="location-select">
+              <option value="4.711,-74.072">Bogotá</option>
+              <option value="6.251,-75.564">Medellín</option>
+              <option value="3.437,-76.522">Cali</option>
+              <option value="10.964,-74.796">Barranquilla</option>
+              <option value="10.391,-75.514">Cartagena</option>
+              <option value="7.120,-73.123">Bucaramanga</option>
+              <option value="4.813,-75.696">Pereira</option>
+              <option value="4.533,-75.681">Armenia</option>
+              <option value="5.067,-75.517">Manizales</option>
+              <option value="2.442,-76.606">Popayán</option>
+              <option value="1.214,-77.281">Pasto</option>
+              <option value="7.894,-72.508">Cúcuta</option>
+              <option value="4.142,-73.626">Villavicencio</option>
+              <option value="2.927,-75.282">Neiva</option>
+              <option value="1.615,-75.606">Florencia</option>
+              <option value="5.534,-73.362">Tunja</option>
+              <option value="11.544,-72.908">Riohacha</option>
+              <option value="10.474,-73.254">Valledupar</option>
+              <option value="8.748,-75.881">Montería</option>
+              <option value="9.304,-75.398">Sincelejo</option>
+              <option value="7.070,-73.854">Barrancabermeja</option>
+              <option value="6.556,-73.135">San Gil</option>
+              <option value="5.332,-72.395">Sogamoso</option>
+              <option value="4.438,-75.232">Ibagué</option>
+              <option value="1.852,-76.049">Mocoa</option>
+              <option value="5.694,-76.661">Quibdó</option>
+              <option value="-4.215,-69.941">Leticia</option>
+              <option value="6.183,-67.493">Puerto Carreño</option>
+              <option value="3.866,-67.924">Inírida</option>
+              <option value="2.573,-72.641">San José del Guaviare</option>
+              <option value="4.086,-76.198">Buga</option>
+              <option value="3.880,-76.299">Tuluá</option>
+              <option value="6.223,-75.590">Envigado</option>
+              <option value="3.452,-76.532">Palmira</option>
+              <option value="7.768,-72.227">Pamplona</option>
+              <option value="8.311,-73.611">Ocaña</option>
+              <option value="1.201,-76.633">Ipiales</option>
+              <option value="1.771,-78.792">Tumaco</option>
+              <option value="12.583,-81.701">San Andrés Isla</option>
+              <option value="2.447,-76.613">Santander de Quilichao</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="title-input">✨ Título</label>
+            <input
+              type="text"
+              id="title-input"
+              placeholder="Ej: Nuestro primer beso"
+            />
+          </div>
+          <button id="btn-set-date" class="btn-primary btn-full">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            <span>Ver el Cielo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel de mensaje estelar (aparece al hacer click en estrella) -->
+      <div id="star-msg-popup" class="popup hidden">
+        <button id="close-msg-popup" class="btn-icon popup-close">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="star-msg-inner"></div>
+      </div>
+
+      <!-- Contador flotante central -->
+      <div id="float-counter"></div>
+
+      <!-- Línea de tiempo horizontal (abajo) -->
+      <div id="timeline">
+        <div class="timeline-track" id="timeline-track">
+          <div class="timeline-line"></div>
+          <!-- Nodos se agregan dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Overlay de grabación -->
+      <div id="recording-overlay" class="rec-overlay hidden">
+        <div class="rec-content">
+          <div class="rec-dot"></div>
+          <div class="rec-text">Grabando video...</div>
+          <div class="rec-progress" id="rec-progress"></div>
+        </div>
+      </div>
+
+      <!-- Firma -->
+      <div class="app-footer">Hecho con 💜 — San Valentín 2026</div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="star-tooltip" class="tooltip hidden">
+      <div class="tooltip-name"></div>
+      <div class="tooltip-mag"></div>
+      <div class="tooltip-msg"></div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="stars-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
